@@ -1,0 +1,6 @@
+# Xilinx 7-series synthesis of the controller for a 16 x 8 memory
+read_verilog rtl/mbist_ctrl.v
+chparam -set AW 4 -set DW 8 -set NUM_BG 4 mbist_ctrl
+synth_xilinx -top mbist_ctrl -flatten -noiopad
+select -assert-none t:LD*
+tee -o build/area.txt stat
